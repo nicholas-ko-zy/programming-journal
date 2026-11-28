@@ -904,7 +904,18 @@ https://rstudio.github.io/renv/articles/renv.html
 
 
 
-# Obsidian + Git
+# Obsidian 
+
+- In Windows, run this powershell command to start Obsidian in a target folder
+
+```
+# Replace "C:\Users\nicho\AppData\Local\Programs\Obsidian\Obsidian.exe" with
+# the location of your Obsidian.exe
+New-Item -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\App Paths\obsidian.exe" -Force |
+  New-ItemProperty -Name "(Default)" -Value "C:\Users\nicho\AppData\Local\Programs\Obsidian\Obsidian.exe" -PropertyType String -Force
+```
+
+## Plus Git
 
 Once you created a new vault in your `git` folder:
 - Git add, commit and push
@@ -917,4 +928,3 @@ Once you created a new vault in your `git` folder:
 ```bash
 git remote set-url origin [YOUR_REMOTE_URL]
 ```
-
