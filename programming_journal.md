@@ -915,6 +915,10 @@ New-Item -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\App Paths\obsidi
   New-ItemProperty -Name "(Default)" -Value "C:\Users\nicho\AppData\Local\Programs\Obsidian\Obsidian.exe" -PropertyType String -Force
 ```
 
+## Useful plugins
+
+- Get "Open Tab Settings" to have VS Code style tab behaviour in Obsidian
+
 ## Plus Git
 
 Once you created a new vault in your `git` folder:
