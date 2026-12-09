@@ -26,6 +26,18 @@ Remarks:
 
 # 2. Emacs
 
+- Powershell code that enables you to run emacs in your current working dir with `runemacs .`
+
+```
+$emacsBin = "C:\Program Files\Emacs\emacs-30.1\bin"
+$currentPath = [Environment]::GetEnvironmentVariable("Path", "User")
+if ($currentPath -notlike "*$emacsBin*") {
+    [Environment]::SetEnvironmentVariable("Path", "$currentPath;$emacsBin", "User")
+}
+$env:Path += ";$emacsBin"
+runemacs .
+```
+
 ## 2.1. TODO Writing a custom function/mode that modifies my schedule time
 
 # 3. org-mode & org-roam
