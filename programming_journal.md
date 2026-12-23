@@ -344,6 +344,13 @@ with uv. i.e.
 uv run manage.py startapp map
 ```
 
+- Transferring uv env from one project dir to another
+
+1. Copy and paste `uv.lock` and `pyproject.toml` files (without changing
+the project/environment name in `pyproject.toml`)
+2. run `uv sync` in the terminal
+3. Restart your vscode
+
 ## Conda environments
 
 Had to learn this because I wanted to use osmnx which works better when installed on conda.
@@ -421,8 +428,6 @@ git commit -m "Ignore generated output PDFs"
 # 4. Force push your updated history to remote
 git push origin msa-synthpops --force
 ```
-
-
 
 ## Deleting local and remote branches
 ```
@@ -522,6 +527,40 @@ git push
 ```
 
 5. Open and complete pull request on Github
+
+
+## Update uv project configs after repo name change:
+
+Example: midas -> usa-synthpop
+1. Check first what the differences across all branches (assuming main is the only one updated)
+```
+git diff edit-visuals main -- pyproject.toml
+git diff pythonize main -- pyproject.toml
+```
+
+2. If ok
+```bash
+# edit-visuals
+git switch edit-visuals
+git pull
+git checkout main -- pyproject.toml src/usa_synthpop
+git rm -r --ignore-unmatch src/midas src/usa-synthpop
+uv lock
+git add pyproject.toml uv.lock src/usa_synthpop
+git commit -m "Rename project to usa-synthpop"
+git push
+
+# pythonize
+git switch pythonize
+git pull
+git checkout main -- pyproject.toml src/usa_synthpop
+git rm -r --ignore-unmatch src/midas src/usa-synthpop
+uv lock
+git add pyproject.toml uv.lock src/usa_synthpop
+git commit -m "Rename project to usa-synthpop"
+git push
+```
+
 
 
 # 6. Docker
