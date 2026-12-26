@@ -983,3 +983,12 @@ Once you created a new vault in your `git` folder:
 ```bash
 git remote set-url origin [YOUR_REMOTE_URL]
 ```
+
+# FOSS
+
+## Contributing to open-source:
+
+- Checking latest version of a Python package (pip)
+```
+pip index versions <package>
+```
